@@ -3,10 +3,10 @@
 World와 Actor들에 대해 설명하였으니 이제 지도를 이해하고, Actor들이 어떻게 경로를 탐색할 것인가를 이해하는 시간이다.
 
 * 지도
-* * 지도 변경
-* * 차선들(Lanes)
-* * 교차로(Juntions)
-* * 경유지(Waypoints)  
+  * 지도 변경
+  * 차선들(Lanes)
+  * 교차로(Juntions)
+  * 경유지(Waypoints)  
 
 * CARLA navigation  
 * CARLA maps  
