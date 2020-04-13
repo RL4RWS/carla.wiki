@@ -2,14 +2,14 @@
 
 World와 Actor들에 대해 설명하였으니 이제 지도를 이해하고, Actor들이 어떻게 경로를 탐색할 것인가를 이해하는 시간이다.
 
-지도
-* 지도 변경
-* 차선들(Lanes)
-* 교차로(Juntions)
-* 경유지(Waypoints)  
+* 지도
+* * 지도 변경
+* * 차선들(Lanes)
+* * 교차로(Juntions)
+* * 경유지(Waypoints)  
 
-CARLA navigation  
-CARLA maps  
+* CARLA navigation  
+* CARLA maps  
 
 지도(The map)
 지도는 도시의 3D 모델과 그 도로의 정의를 모두 포함한다. 모든 지도는 도로 레이아웃에 주석이 달린 OpenDrive 파일을 기반으로 한다. 오픈드라이브 표준 1.4가 도로, 차선, 교차로 등을 정의하는 방법은 매우 중요하다. 그것은 API의 가능성과 결정 이면의 추론을 결정한다.
