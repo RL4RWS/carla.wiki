@@ -22,3 +22,11 @@ https://github.com/venture21/carla/wiki/Home/_history
 * `reload_world()` :  동일한 맵으로 세계의 새로운 인스턴스를 만든다.
 * `load_world()` :  현재의 지도를 바꾸고 새로운 세계를 창조한다.
 
+```python
+world = client.load_world('Town01')
+```
+클라이언트는 사용 가능한 지도 목록을 얻을 수 있다. 각 지도에는 현재 로드된 도시의 이름과 일치하는 이름 속성이 있다 (예). 타운01.
+
+```python
+print(client.get_available_maps())
+```
