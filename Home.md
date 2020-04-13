@@ -33,10 +33,10 @@ world = client.load_world('Town01')
 ```python
 print(client.get_available_maps())
 ```
-
-* Lanes
-오픈드라이브 표준 1.4에서 정의한 차선형은 CARLA에서 API로 정의되었다.
-LaneType은 enum값으로 정의되었다.
+  
+## Lanes
+오픈드라이브 표준 1.4에서 정의한 차선형은 CARLA에서 API로 정의되었다.  
+LaneType은 enum값으로 정의되었다.  
 
 차선을 둘러싼 차선 표시는 carla.LaneMarking을 통해 접근할 수 있다. 이것들은 일련의 변수로 정의된다.
 
