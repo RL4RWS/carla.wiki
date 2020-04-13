@@ -48,3 +48,13 @@ OpenDRIVE란?
 `width` : 표시 두께에 대한 폭  
 `carla.LaneChange` : 변경을 수행할 수 있는 상태 권한으로 변경  
 
+```python
+# Get the lane type where the waypoint is. 
+lane_type = waypoint.lane_type
+
+# Get the type of lane marking on the left. 
+left_lanemarking_type = waypoint.left_lane_marking.type()
+
+# Get available lane changes for this waypoint.
+lane_change = waypoint.lane_change
+```
