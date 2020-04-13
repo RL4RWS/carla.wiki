@@ -33,3 +33,14 @@ world = client.load_world('Town01')
 ```python
 print(client.get_available_maps())
 ```
+
+* Lanes
+오픈드라이브 표준 1.4에서 정의한 차선형은 CARLA에서 API로 정의되었다.
+LaneType은 enum값으로 정의되었다.
+
+차선을 둘러싼 차선 표시는 carla.LaneMarking을 통해 접근할 수 있다. 이것들은 일련의 변수로 정의된다.
+
+OpenDRIVE란?
+오픈드라이브는 도로망의 논리를 설명하기 위한 개방형 포맷 사양이다. 그 목적은 서로 다른 주행 시뮬레이터 간의 데이터 교환을 용이하게 하기 위해 논리 도로 설명을 표준화하는 것이다.
+
+
