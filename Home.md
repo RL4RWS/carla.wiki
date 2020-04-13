@@ -21,3 +21,8 @@ Python API는 이러한 도로들을 항해하기 위해 높은 수준의 쿼리
 
     reload_world() :  동일한 맵으로 세계의 새로운 인스턴스를 만든다.
     load_world() :  현재의 지도를 바꾸고 새로운 세계를 창조한다.
+
+
+    reload_world() creates a new instance of the world with the same map.
+    load_world() changes the current map and creates a new world.
+
