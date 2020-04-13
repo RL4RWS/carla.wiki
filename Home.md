@@ -43,4 +43,8 @@ LaneType은 enum값으로 정의되었다.
 OpenDRIVE란?
 오픈드라이브는 도로망의 논리를 설명하기 위한 개방형 포맷 사양이다. 그 목적은 서로 다른 주행 시뮬레이터 간의 데이터 교환을 용이하게 하기 위해 논리 도로 설명을 표준화하는 것이다.
 
+`carla.LaneMarkingType` : OpenDrive 표준에 따른 열거값이다.
+`carla.LaneMarkingColor` : 표시 색상을 결정하기 위한 열거값이다.
+`width` : 표시 두께에 대한 폭
+`carla.LaneChange` : 변경을 수행할 수 있는 상태 권한으로 변경.
 
