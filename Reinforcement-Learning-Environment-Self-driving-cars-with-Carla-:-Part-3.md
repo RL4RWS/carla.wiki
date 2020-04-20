@@ -26,3 +26,22 @@ import carla
 ```python
 SHOW_PREVIEW = False
 ```
+
+이제 환경 클래스에 대한 몇 가지 초기 값을 설정해 봅시다.
+
+```python
+class CarEnv:
+    SHOW_CAM = SHOW_PREVIEW
+    STEER_AMT = 1.0
+
+    im_width = IMG_WIDTH
+    im_height = IMG_HEIGHT
+    actor_list = []
+
+    front_camera = None
+    collision_hist = []
+```
+
+나는 이것들이 꽤 자기 설명적인 것이라고 생각하지만, SHOW_CAM은 우리가 미리보기를 할 것인가 말 것인가이다. 디버깅을 위해  보는 것은 유용할 수 있지만, 이 모든 것은 자원 집약적일 수 있기 때문에 항상 보여줄 필요는 없다. 
+
+STEER_AMT는 우리가 조향에 얼마나 적용하고 싶은가 하는 것이다. 순간적으로지금은 풀 턴이다. 나중에 우리는 좀 덜 강하게 조종하는 것이 더 낫다는 것을 알게 될 지도 모른다. 어쩌면 누적된 무언가를 하는 대신에...  일단은 Full-steer!
