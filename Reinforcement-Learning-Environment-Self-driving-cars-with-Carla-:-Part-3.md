@@ -22,3 +22,7 @@ import carla
 
 
 다음으로 환경의 클래스를 만들게 되는데, 이를 CarEnv라고 부를 겁니다. 모델, 에이전트 및 환경을 위해 스크립트 맨 위에 상수를 두는 것이 편리할 것이다. 그래서 내가 가장 먼저 할 일은 우리의 첫 번째 상수를 만드는 것이다. SHOW PRESIVIEW:
+
+```python
+SHOW_PREVIEW = False
+```
