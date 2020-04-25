@@ -9,6 +9,8 @@
 내용을 참조하였습니다.
 
 [Part1 : Self-driving cars with Carla and Python](https://github.com/venture21/carla/wiki/Part1-:-Introduction-Self-driving-cars-with-Carla)
+  
+[Part 2 : Self-driving cars with Carla and Python](https://github.com/RL4RWS/carla/wiki/Part-2-:-Self-driving-cars-with-Carla-and-Python)
 
 [Part3 : Self-driving cars with Carla and Python](https://github.com/venture21/carla/wiki/Part-3-:-Reinforcement-Learning-Environment-Self-driving-cars-with-Carla)
 
