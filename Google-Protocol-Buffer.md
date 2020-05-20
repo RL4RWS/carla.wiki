@@ -55,7 +55,7 @@ protoc 는 C++ 소스 코드를 직접 다운 받아서 컴파일하여 설치�
 
 이름과 이메일은 문자열, 나이는 숫자로 저장된다. 이 데이타형을 proto 형으로 정의하면 다음과 같다. 
 <br>
-#### address.proto
+#### address.proto의 내용
 <br>
 
 ~~~ python
@@ -86,7 +86,7 @@ protoc -I=./ --python_out=./ ./address.proto
 
 다음은 생성된 Person 클래스를 이용하여 객체를 만들고, 값을 지정한 후 이를 파일로 저장하는 예제이다.
 <br>
-#### write.py
+#### write.py의 내용
 <br>
 
 ~~~ python
