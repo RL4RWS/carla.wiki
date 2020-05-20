@@ -85,6 +85,9 @@ Namespace(carla100=False, city_name='Town01', continue_experiment=False, corl_20
 Namespace(carla100=False, city_name='Town02', continue_experiment=False, corl_2017=False, debug=False, host='localhost', log_name='test', port=2000, verbose=False)
 ~~~
 
+<br>
+<br>
+
 ~~~ python
     if args.debug:
         log_level = logging.DEBUG
@@ -96,10 +99,29 @@ Namespace(carla100=False, city_name='Town02', continue_experiment=False, corl_20
     logging.basicConfig(format='%(levelname)s: %(message)s', level=log_level)
     logging.info('listening to server %s:%s', args.host, args.port)
 
-    # throttle=0.9로 설정하고
+    # throttle=0.9로 설정하고 steer=0으로 설정한다. 정면방향 0.9 속도로 움직인다.
     agent = ForwardAgent()
-    # We instantiate an experiment suite. Basically a set of experiments
-    # that are going to be evaluated on this benchmark.
+~~~
+<br>
+ForwardAgent의 코드를 다음과 같다.
+
+~~~ python
+class ForwardAgent(Agent):
+    """
+    Simple derivation of Agent Class,
+    A trivial agent agent that goes straight
+    """
+    def run_step(self, measurements, sensor_data, directions, target):
+        control = VehicleControl()
+        control.throttle = 0.9
+
+        return control
+~~~
+
+<br>
+
+~~~ python
+    # 벤치마크에 사용할 평가 기준 corl_2017과 carla100중에 하나를 설정한다.
     if args.corl_2017:
         experiment_suite = CoRL2017(args.city_name)
     elif args.carla100:
@@ -108,8 +130,12 @@ Namespace(carla100=False, city_name='Town02', continue_experiment=False, corl_20
         print (' WARNING: running the basic driving benchmark, to run for CoRL 2017'
                ' experiment suites, you should run'
                ' python driving_benchmark_example.py --corl-2017')
+
+        # city_name을 확인하고 town에 관련된 파라메터를 설정한다. 
         experiment_suite = BasicExperimentSuite(args.city_name)
     print('start run_driving_benchmark')
+~~~
+
     # Now actually run the driving_benchmark
     run_driving_benchmark(agent, experiment_suite, args.city_name,
                           args.log_name, args.continue_experiment,
