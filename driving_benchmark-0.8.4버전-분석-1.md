@@ -118,6 +118,13 @@ class ForwardAgent(Agent):
         return control
 ~~~
 
+
+**Measurements**: the entire state of the world received by the client from the CARLA Simulator. These measurements contains agent position, orientation, dynamic objects information, etc.  
+**Sensor Data**: The measured data from defined sensors, such as Lidars or RGB cameras.  
+**Directions**: Information from the high level planner. Currently the planner sends a high level command from the follwoing set: STRAIGHT, RIGHT, LEFT, NOTHING.  
+**Target Position**: The position and orientation of the target.  
+
+
 <br>
 
 ~~~ python
