@@ -87,7 +87,7 @@ protoc -I=./ --python_out=./ ./address.proto
 다음은 생성된 Person 클래스를 이용하여 객체를 만들고, 값을 지정한 후 이를 파일로 저장하는 예제이다.
 
 <br>
-write.py
+#### write.py
 <br>
 <br>
 
