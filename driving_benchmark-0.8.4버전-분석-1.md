@@ -63,14 +63,23 @@ if __name__ == '__main__':
     args = argparser.parse_args()
     print(args)
 ~~~
-위에서 args값을 출력해 보면 Namespace에 아래와 같은 내용이 추가된 것을 확인할 수 있다.
+<br>
+
+위에서 args값을 출력해 보면 Namespace에 아래와 같은 내용이 추가된 것을 확인할 수 있다.  
+
 **기본값**
 ~~~ 
 Namespace(carla100=False, city_name='Town01', continue_experiment=False, corl_2017=False, debug=False, host='localhost', log_name='test', port=2000, verbose=False)
 ~~~  
 
+<br>  
 물론 프로그램 실행시 아래와 같은 옵션을 추가해 주면 내용이 변경 된다.
- ./benchmarks_084.py --city-name Town02
+~~~
+ ./benchmarks_084.py --city-name Town02  
+~~~
+
+<br>
+
 ~~~
 Namespace(carla100=False, city_name='Town02', continue_experiment=False, corl_2017=False, debug=False, host='localhost', log_name='test', port=2000, verbose=False)
 ~~~
