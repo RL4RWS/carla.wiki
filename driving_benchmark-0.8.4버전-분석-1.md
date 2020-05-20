@@ -149,3 +149,6 @@ run_driving_benchmark(agent, experiment_suite, args.city_name,
                       args.log_name, args.continue_experiment,
                       args.host, args.port)
 ~~~
+
+def run_driving_benchmark(agent, experiment_suite, city_name='Town01', log_name='Test',
+        continue_experiment=False, host='127.0.0.1', port=2000):
