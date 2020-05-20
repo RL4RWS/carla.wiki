@@ -150,5 +150,11 @@ run_driving_benchmark(agent, experiment_suite, args.city_name,
                       args.host, args.port)
 ~~~
 
+run_driving_benchmark 메소드는 아래와 같은 기본값으로 설정되어 있다.  
+
+~~~ python
 def run_driving_benchmark(agent, experiment_suite, city_name='Town01', log_name='Test',
         continue_experiment=False, host='127.0.0.1', port=2000):
+~~~
+
+
