@@ -115,7 +115,7 @@ protoc에 의해 컴파일된 address_pb2 모듈을 import 한후에, address_pb
 
 <br>
 
-#### read.py
+#### read.py의 코드 내용
 
 <br>
 
@@ -176,3 +176,10 @@ terry@mycompany.com
   "email": "terry@mycompany.com"
 }
 ~~~
+
+이 기능을 사용하면, 클라이언트(모바일)에서 서버로 HTTP/JSON 과 같은 REST API를 구현할때, 전송전에, JSON을 프로토콜 버퍼 포맷으로 직렬화 해서, 전체적인 패킷양을 줄여서 전송하고, 서버에서는 받은 후에, 다시 JSON으로 풀어서 사용하는 구조를 취할 수 있다. 사실 이게 바로 GRPC 구조이다.
+
+API 게이트웨이를 백앤드 서버 전면에 배치 해놓고, 프로토콜 버퍼로 들어온 메세지 바디를 JSON으로 변환해서 백앤드 API 서버에 넘겨주는 식의 구현이 가능하다.
+
+
+출처: https://bcho.tistory.com/1182 [조대협의 블로그]
