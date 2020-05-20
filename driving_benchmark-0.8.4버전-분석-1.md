@@ -121,24 +121,24 @@ class ForwardAgent(Agent):
 <br>
 
 ~~~ python
-    # 벤치마크에 사용할 평가 기준 corl_2017과 carla100중에 하나를 설정한다.
-    if args.corl_2017:
-        experiment_suite = CoRL2017(args.city_name)
-    elif args.carla100:
-        experiment_suite = CARLA100(args.city_name)
-    else:
-        print (' WARNING: running the basic driving benchmark, to run for CoRL 2017'
-               ' experiment suites, you should run'
-               ' python driving_benchmark_example.py --corl-2017')
+# 벤치마크에 사용할 평가 기준 corl_2017과 carla100중에 하나를 설정한다.
+if args.corl_2017:
+    experiment_suite = CoRL2017(args.city_name)
+elif args.carla100:
+    experiment_suite = CARLA100(args.city_name)
+else:
+    print (' WARNING: running the basic driving benchmark, to run for CoRL 2017'
+           ' experiment suites, you should run'
+           ' python driving_benchmark_example.py --corl-2017')
 
-        # city_name을 확인하고 town에 관련된 파라메터를 설정한다. 
-        experiment_suite = BasicExperimentSuite(args.city_name)
-    print('start run_driving_benchmark')
+    # city_name을 확인하고 town에 관련된 파라메터를 설정한다. 
+    experiment_suite = BasicExperimentSuite(args.city_name)
+print('start run_driving_benchmark')
 ~~~
 
 ~~~ python
-    # Now actually run the driving_benchmark
-    run_driving_benchmark(agent, experiment_suite, args.city_name,
-                          args.log_name, args.continue_experiment,
-                          args.host, args.port)
+# Now actually run the driving_benchmark
+run_driving_benchmark(agent, experiment_suite, args.city_name,
+                      args.log_name, args.continue_experiment,
+                      args.host, args.port)
 ~~~
