@@ -103,7 +103,7 @@ Namespace(carla100=False, city_name='Town02', continue_experiment=False, corl_20
     agent = ForwardAgent()
 ~~~
 <br>
-ForwardAgent의 코드를 다음과 같다.
+ForwardAgent의 코드는 다음과 같다.
 
 ~~~ python
 class ForwardAgent(Agent):
