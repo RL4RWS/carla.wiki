@@ -8,11 +8,11 @@ Google Protocol Buffer를 이해하기 위해서 아래의 API문서 페이지�
 
  class google.protobuf.descriptor.FileDescriptor(name, package, options=None, serialized_options=None, serialized_pb=None, dependencies=None, public_dependencies=None, syntax=None, pool=None)¶
 
-**Descriptor for a file. Mimics the descriptor_pb2.FileDescriptorProto.**
+**Descriptor for a file. Mimics the descriptor_pb2.FileDescriptorProto.**  
 
-**name**: name of file, relative to root of source tree.  
-**package**: name of the package  
-**syntax**: string indicating syntax of the file (can be “proto2” or “proto3”)  
+**name**: name of file, relative to root of source tree.    
+**package**: name of the package    
+**syntax**: string indicating syntax of the file (can be “proto2” or “proto3”)    
 **serialized_pb**: (str) Byte string of serialized 
 
 [Carla driving benchmark에서 사용한 예제 코드](https://github.com/carla-simulator/driving-benchmarks/blob/master/version084/carla/carla_server_pb2.py)
@@ -29,13 +29,13 @@ DESCRIPTOR = _descriptor.FileDescriptor(
 
 class google.protobuf.descriptor.EnumDescriptor(name, full_name, filename, values, containing_type=None, options=None, serialized_options=None, file=None, serialized_start=None, serialized_end=None)
 
-**Descriptor for an enum defined in a .proto file.**
+**Descriptor for an enum defined in a .proto file.**  
 
-**name**: (str) Name of the enum type. 
-**full_name**: (str) Full name of the type, including package name and any enclosing type(s).
-**file**: (FileDescriptor) Reference to file descriptor. options: (descriptor_pb2.EnumOptions) Enum options message or None to use default enum options.
-**values**: (list of EnumValueDescriptors) List of the values in this enum.
-**containing_type**: (Descriptor) Descriptor of the immediate containing type of this enum, or None if this is an enum defined at the top level in a .proto file. Set by Descriptor’s constructor if we’re passed into one.
+**name**: (str) Name of the enum type.   
+**full_name**: (str) Full name of the type, including package name and any enclosing type(s).  
+**file**: (FileDescriptor) Reference to file descriptor. options: (descriptor_pb2.EnumOptions) Enum options message or None to use default enum options.  
+**values**: (list of EnumValueDescriptors) List of the values in this enum.  
+**containing_type**: (Descriptor) Descriptor of the immediate containing type of this enum, or None if this is an enum defined at the top level in a .proto file. Set by Descriptor’s constructor if we’re passed into one.  
 
     
 
