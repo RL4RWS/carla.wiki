@@ -55,7 +55,7 @@ protoc 는 C++ 소스 코드를 직접 다운 받아서 컴파일하여 설치�
 
 이름과 이메일은 문자열, 나이는 숫자로 저장된다. 이 데이타형을 proto 형으로 정의하면 다음과 같다. 
 <br>
-#### address.proto의 내용
+#### address.proto 코드 내용
 <br>
 
 ~~~ python
@@ -86,7 +86,7 @@ protoc -I=./ --python_out=./ ./address.proto
 
 다음은 생성된 Person 클래스를 이용하여 객체를 만들고, 값을 지정한 후 이를 파일로 저장하는 예제이다.
 <br>
-#### write.py의 내용
+#### write.py의요 코드 내용
 <br>
 
 ~~~ python
@@ -109,4 +109,68 @@ except IOError:
 <br>
 <br>
 
+protoc에 의해 컴파일된 address_pb2 모듈을 import 한후에, address_pb2.Person()으로 person 객체를 생성한다. 다음에 person.name, person.age, person.email에 값을 넣은 후 파일을 열어서 파일에 person 객체의 내용을 넣는데, 이때 SerializeToString() 메서드를 이용하여 문자열로 직렬화 한다.
 
+다음 코드는 이렇게 파일로 저장된 person 객체를 다시 파일로 부터 읽는 코드이다.
+
+<br>
+#### read.py
+<br>
+
+~~~
+import address_pb2
+
+person = address_pb2.Person()
+
+try:
+   f = open('myaddress','rb')
+   person.ParseFromString(f.read())
+   f.close()
+   print person.name
+   print person.age
+   print person.email
+
+except IOError:
+   print 'file read error'
+~~~
+
+앞의 코드와 같이 빈 person 객체를 만든 후에, 파일에서 문자열을 읽어서 ParseFromString() 메서드를 이용하여 문자열을 person 객체로 파싱한후에, 그 내용을 출력한다.
+<br>
+<br>
+<br>
+
+## 데이타 구조
+
+위의 예제에서는 간단하게 name,age,email 정도의 구조만 간단하게 정의했지만, JSON과 같이 계층을 가지거나 배열형의 데이타 구조도 같이 정의할 수 있고, enum과 같은 타입 정의도 가능하다.
+
+자세한 설명은 https://developers.google.com/protocol-buffers/docs/proto 를 참고하기 바란다.
+<br>
+<br>
+<br>
+
+## 간단한 팁 - JSON 변환
+앞서 설명했듯이, 프로토콜 버퍼의 다른 장점중의 하나는 프로토콜 버퍼로 저장된 데이타 구조를 JSON으로 변환하는 것도 가능하고 역으로 JSON 구조를 프로토콜 버퍼 객체로 만들 수 도 있다.
+
+아래 코드는 프로토콜 버퍼 객체인 person을 JSON으로 변환하여 출력하는 부분이다. MessageToJson 메서드를 사용하면 된다.
+~~~ python
+    print person.name
+    print person.age
+    print person.email
+
+    from google.protobuf.json_format import MessageToJson
+    jsonObj = MessageToJson(person)
+    print jsonObj
+~~~
+
+다음은 실행 결과이다.
+
+~~~
+Terry
+42
+terry@mycompany.com
+{
+  "age": 42, 
+  "name": "Terry", 
+  "email": "terry@mycompany.com"
+}
+~~~
