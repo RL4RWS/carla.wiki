@@ -55,7 +55,8 @@ protoc 는 C++ 소스 코드를 직접 다운 받아서 컴파일하여 설치�
 
 이름과 이메일은 문자열, 나이는 숫자로 저장된다. 이 데이타형을 proto 형으로 정의하면 다음과 같다. 
 
-~~~syntax = "proto3";
+~~~
+syntax = "proto3";
 
 package com.terry.proto;
 
@@ -68,6 +69,7 @@ message Person{
 
   string email=3;
 
-}~~~
+}
+~~~
 
 
