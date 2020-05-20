@@ -90,7 +90,6 @@ protoc -I=./ --python_out=./ ./address.proto
 #### write.py
 <br>
 <br>
-
 ~~~ python
 import address_pb2
 
