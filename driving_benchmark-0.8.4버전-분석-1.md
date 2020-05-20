@@ -136,6 +136,7 @@ class ForwardAgent(Agent):
     print('start run_driving_benchmark')
 ~~~
 
+~~~ python
     # Now actually run the driving_benchmark
     run_driving_benchmark(agent, experiment_suite, args.city_name,
                           args.log_name, args.continue_experiment,
