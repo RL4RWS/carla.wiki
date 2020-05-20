@@ -181,5 +181,6 @@ terry@mycompany.com
 
 API 게이트웨이를 백앤드 서버 전면에 배치 해놓고, 프로토콜 버퍼로 들어온 메세지 바디를 JSON으로 변환해서 백앤드 API 서버에 넘겨주는 식의 구현이 가능하다.
 
+<br>
 
 출처: https://bcho.tistory.com/1182 [조대협의 블로그]
