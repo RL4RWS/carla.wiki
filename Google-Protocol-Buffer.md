@@ -43,3 +43,31 @@ protoc 는 C++ 소스 코드를 직접 다운 받아서 컴파일하여 설치�
 <br>
 <br>
 ![](https://raw.githubusercontent.com/wiki/RL4RWS/carla/img/protocol_bufer1.png)
+
+다음은 생성된 데이타 파일을 프로그래밍 언어에서 불러서, 데이타 클래스를 사용하면 된다.
+<br>
+<br>
+
+다음은 생성된 데이타 파일을 프로그래밍 언어에서 불러서, 데이타 클래스를 사용하면 된다.
+
+## 예제
+간단한 파이썬 예제를 통해서 사용법을 익혀보자. 저장하고자 하는 데이타 포맷은 Person 이라는 클래스형으로, 이름,나이,이메일을 순차적으로 가지고 있는 데이타 포맷을 정의하여, Person 객체를 생성하여 데이타를 저장하고 이 객체를 파일에 저장했다가 읽어 들이는 예제이다.
+
+이름과 이메일은 문자열, 나이는 숫자로 저장된다. 이 데이타형을 proto 형으로 정의하면 다음과 같다. 
+
+'''syntax = "proto3";
+
+package com.terry.proto;
+
+
+message Person{
+
+  string name = 1;
+
+  int32 age=2;
+
+  string email=3;
+
+}'''
+
+
