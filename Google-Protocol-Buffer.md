@@ -57,7 +57,6 @@ protoc 는 C++ 소스 코드를 직접 다운 받아서 컴파일하여 설치�
 <br>
 #### address.proto
 <br>
-<br>
 
 ~~~ python
 syntax = "proto3";
@@ -86,6 +85,7 @@ protoc -I=./ --python_out=./ ./address.proto
 이렇게 컴파일을 하면 --python_out으로 지정된 디렉토리에 address_pb2.py 라는 이름으로 파이썬 파일이 생성된다. (pb2는 protocol buffer2를 의미하는 확장자이다.)
 
 다음은 생성된 Person 클래스를 이용하여 객체를 만들고, 값을 지정한 후 이를 파일로 저장하는 예제이다.
+
 <br>
 write.py
 <br>
