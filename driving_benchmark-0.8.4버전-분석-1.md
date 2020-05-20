@@ -79,8 +79,7 @@ Namespace(carla100=False, city_name='Town01', continue_experiment=False, corl_20
 ~~~
  ./benchmarks_084.py --city-name Town02  
 ~~~
-
-<br>
+  
 
 ~~~
 Namespace(carla100=False, city_name='Town02', continue_experiment=False, corl_2017=False, debug=False, host='localhost', log_name='test', port=2000, verbose=False)
