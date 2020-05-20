@@ -13,6 +13,7 @@ Google Protocol Buffer를 이해하기 위해서 아래의 API문서 페이지�
 **syntax**: string indicating syntax of the file (can be “proto2” or “proto3”)  
 **serialized_pb**: (str) Byte string of serialized 
 
+[Carla driving benchmark에서 사용한 예제 코드](https://github.com/carla-simulator/driving-benchmarks/blob/master/version084/carla/carla_server_pb2.py)
 ~~~ python
 DESCRIPTOR = _descriptor.FileDescriptor(
   name='carla_server.proto',
