@@ -45,6 +45,7 @@ $ cd ~/carla
 $ ./Update.sh
 $ export UE4_ROOT=~/UnrealEngine_4.24
 $ make launch
+$ make PythonAPI
 $ cd PythonAPI/examples && python3 spawn_npc.py
 ```
 
