@@ -8,6 +8,7 @@
 - 적당한 GPU, 최소 4GB이상의 GPU가 필요하다. 딥러닝을 위한 GPU 강추  
 - Two TCP ports and good internet connection. 2000 and 2001 by default.  
   Be sure neither the firewall nor any other application block these.  
+  
 
 ### Dependencies
 ```sh
