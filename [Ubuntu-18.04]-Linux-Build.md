@@ -46,9 +46,8 @@ $ ./Update.sh
 $ export UE4_ROOT=~/UnrealEngine_4.24
 $ make launch
 $ cd PythonAPI/examples && python3 spawn_npc.py
-
 ```
-|---------------|---------------------------|
+
 | Command 	| Description |  
 |---------------|---------------------------|
 |make help 	| Prints all available commands. |  
