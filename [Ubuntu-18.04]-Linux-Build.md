@@ -1,9 +1,12 @@
 ## Requirements
 
 ### System specifics
+  
+- Ubuntu 18.04.(Carla 0.9.9부터)  
+  Ubuntu 16.04는 기본 컴파일러로 빌드되지 않는다.  
+- 20GB 디스크 공간이 필요하다. (Unreal Engine은 별도로 72GB 공간이 추가로 필요하다.)  
+- 적당한 GPU, 최소 4GB이상의 GPU가 필요하다. 딥러닝을 위한 GPU 강추  
+- Two TCP ports and good internet connection. 2000 and 2001 by default.  
+  Be sure neither the firewall nor any other application block these.  
 
-- Ubuntu 18.04.(Carla 0.9.9), CARLA cannot run in Ubuntu 16.04 using default compilers.
-  30GB disk space. Installing all the software needed and CARLA itself will require quite a lot of space,   
-  especially Unreal Engine. Make sure to have around 30/50GB of free disk space.
-  An adequate GPU. CARLA aims for realistic simulations, so the server needs at least a 4GB GPU. A dedicated GPU is highly recommended for machine learning.
-    Two TCP ports and good internet connection. 2000 and 2001 by default. Be sure neither the firewall nor any other application block these.
+### Dependencies
