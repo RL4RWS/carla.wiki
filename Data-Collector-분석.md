@@ -7,6 +7,7 @@
   * data collector 소스 코드 분석
   * 0.9.x API 분석
   * CARLA 0.9.x 용 data collector 구현
+  * 최종 목표: origin branch에 pull request 및 merge
 
 # Source Code 분석 
   * 소프트웨어 정적 구조
