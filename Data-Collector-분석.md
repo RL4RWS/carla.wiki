@@ -6,6 +6,17 @@
 # Source Code 분석 
   * 소프트웨어 정적 구조
     * TODO: Source File Structure
+     ```
+       carla
+       carla_game
+       dataset_configurations
+       docs
+       modules
+       tools
+       collect.py
+       multi_gpu_collection.py
+       requirements.yml
+     ```
     * TODO: Software Architecture
   * 소프트웨어 동적 구조
     * TODO: 소프트웨어 기능 별 Sequence Diagram
