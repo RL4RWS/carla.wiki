@@ -5,7 +5,7 @@
 
 # Source Code 분석 
   * 소프트웨어 정적 구조
-    * TODO: Source File Structure
+    * TODO: Source File Structure(tree 명령을 이용하여 print 후 진행)
      ```
        carla
        carla_game
@@ -17,6 +17,6 @@
        multi_gpu_collection.py
        requirements.yml
      ```
-    * TODO: Software Architecture
+    * TODO: Software Architecture (sphinx나 doxygen을 이용하여 Class Diagram으로 표현)
   * 소프트웨어 동적 구조
     * TODO: 소프트웨어 기능 별 Sequence Diagram
