@@ -3,7 +3,7 @@
 
 ### System specifics
   
-- Ubuntu 18.04.(Carla 0.9.9부터)  
+- Ubuntu 18.04(default 16.04)  
   Ubuntu 16.04는 기본 컴파일러로 빌드되지 않는다.  
 - 20GB 디스크 공간이 필요하다. (Unreal Engine은 별도로 72GB 공간이 추가로 필요하다.)  
 - 적당한 GPU, 최소 4GB이상의 GPU가 필요하다. 딥러닝을 위한 GPU 강추  
@@ -19,7 +19,7 @@ $ sudo add-apt-repository ppa:ubuntu-toolchain-r/test
 $ wget -O - https://apt.llvm.org/llvm-snapshot.gpg.key|sudo apt-key add  
 $ sudo apt-add-repository "deb http://apt.llvm.org/$(lsb_release -c --short)/ llvm-toolchain-xenial-8 main"  
 $ sudo apt-get update  
-$ sudo apt-get install build-essential clang-8 lld-8 g++-7 cmake ninja-build libvulkan1 python python-pip python-dev python3-dev python3-pip libpng-dev libtiff5-dev libjpeg-dev tzdata sed curl unzip autoconf libtool rsync libxml2-dev  
+$ sudo apt-get install build-essential clang-7 lld-7 g++-7 cmake ninja-build libvulkan1 python python-pip python-dev python3-dev python3-pip libpng-dev libtiff5-dev libjpeg-dev tzdata sed curl unzip autoconf libtool rsync libxml2-dev  
 $ pip2 install --user setuptools
 $ pip3 install --user setuptools 
 ```
@@ -27,10 +27,10 @@ $ pip3 install --user setuptools
 ## Unreal Engine
  
 ``` sh
-$ git clone --depth=1 -b 4.24 https://github.com/EpicGames/UnrealEngine.git ~/UnrealEngine_4.24
-$ cd ~/UnrealEngine_4.24
+$ git clone --depth=1 -b 4.22 https://github.com/EpicGames/UnrealEngine.git ~/UnrealEngine_4.22
+$ cd ~/UnrealEngine_4.22
 $ ./Setup.sh && ./GenerateProjectFiles.sh && make
-$ cd ~/UnrealEngine_4.24/Engine/Binaries/Linux && ./UE4Editor
+$ cd ~/UnrealEngine_4.22/Engine/Binaries/Linux && ./UE4Editor
 ```
 <br>
 <br>
@@ -43,11 +43,18 @@ $ sudo apt-get install aria2
 $ git clone https://github.com/carla-simulator/carla
 $ cd ~/carla
 $ ./Update.sh
-$ export UE4_ROOT=~/UnrealEngine_4.24
+$ export UE4_ROOT=~/UnrealEngine_4.22
 $ make launch
 $ make PythonAPI
+$ make package 
 $ cd PythonAPI/examples && python3 spawn_npc.py
 ```
+
+### Updating CARLA
+$ make clean
+$ git pull
+$ ./Update.sh
+$ make launch
 
 | Command 	| Description |  
 |---------------|---------------------------|
