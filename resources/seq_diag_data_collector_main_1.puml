@@ -1,0 +1,11 @@
+@startuml
+collect.py -> client.py : make_carla_agent(args.host, args.port)
+activate client.py
+client.py -> util.py : make_connection(CarlaClient, host, world_port, timeout)
+activate util.py
+return client
+return client
+activate collect.py
+collect.py -> collect.py : collect()
+return
+@enduml

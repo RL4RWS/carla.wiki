@@ -81,100 +81,20 @@
     
   * 소프트웨어 동적 구조
     * collect.py::main()  기본 Sequence 
-    ```plantuml
-    @startuml
-    collect.py -> client.py : make_carla_agent(args.host, args.port)
-    activate client.py
-    client.py -> util.py : make_connection(CarlaClient, host, world_port, timeout)
-    activate util.py
-    return client
-    return client
-    activate collect.py
-    collect.py -> collect.py : collect()
-    return
-    @enduml
-    ```
+    ![Main Structure 1](http://www.plantuml.com/plantuml/png/ROzH2eCm38RVFKKV5Pm7y6487aH2BQuiRIIc6xlzD5Cgmpxr_qc-ZtIB04iAM9ZrMK9qLfhvOsvtOz6xgA4r0PvkiC080qnhMm9FI_EWHMgZtvbOAeM05Vy2SNbVQqq7Eed7CvXYNBsUOjblZbvdQ_FZlubn73P1RSG7H-dVjEEqP2U9uwwxRl9YFlZg_fpQ8vJL2LbqBeufu1S0)
     
     * collect.py::collect() : 데이터 수집 프로세스(1/1)
-    ```plantuml
-    @startuml
-    collect.py -> collect.py : collect()
-    activate collect.py
-    collect.py -> carla_game.py : CarlaGame()
-    activate carla_game.py
-    return carla_game
-    collect.py -> collision_checker.py : CollisionChecker()
-    activate collision_checker.py
-    return collision_checker
-    collect.py -> collect.py : reset_episode()
-    collect.py -> planner.py : Planner()
-    activate planner.py
-    return planner
-    collect.py -> noiser.py : Noiser()
-    activate noiser.py
-    return longitudinal_noiser
-    collect.py -> noiser.py : Noiser()
-    activate noiser.py
-    return lateral_noiser
-    collect.py -> collect.py : check_episode_has_noise()
-    collect.py -> data_writer.py : make_dataset_path()
-    activate data_writer.py
-    collect.py -> data_writer.py : add_metadata()
-    collect.py -> data_writer.py : add_episode_metadata()
-    @enduml
-    ```
-    * collect.py::collect() : 데이터 수집 프로세스(2/2)
-    ```plantuml
-    @startuml
-    collect.py -> collect.py : collect()
-    activate collect.py
-    loop carla_game.is_running() and episode_num < maximum_episode
-    collect.py -> client.py : client.read_data()
-    activate client.py
-    return measurements, sensor_data
-    collect.py -> command_follower.py : run_step(measurements, sensor_data,...)
-    activate command_follower.py
-    return control, controller_state
-    collect.py -> collect.py : directions = get_directions()
-    collect.py -> collect.py : controller_state.update(directions)
-    opt episode_longitudinal_noise
-    collect.py -> noiser.py : longitudial_noiser.compute_noise()
-    activate noiser.py
-    return control_noise
-    end opt
-    opt episode_longitudinal_noise
-    collect.py -> noiser.py : lateral_noiser.compute_noise()
-    activate noiser.py
-    return control_noise_f
-    end opt
-    opt args.debug
-      collect.py -> carla_game.py: carla_game.render()
-    end opt
-    collect.py -> collision_checker.py : test_collision()
-    activate collision_checker.py
-    return is_collided
-    collect.py -> collect.py : reach_timeout()
-    collect.py -> carla_game.py: carla_game.is_reset()
-    activate carla_game.py
-    return is_reset
-    alt episode_ended
-      alt episode_success
-        collect.py -> collect.py : episode_number += 1
-      else
-        collect.py -> writer.py : delete_episode()
-      end alt
-      collect.py -> collect.py : reset_episode()
-      activate data_writer.py
-      collect.py -> data_writer.py : add_episode_metadata()
-    else
-    end alt
-    collect.py -> client.py : send_control(control_noise_f)
-    collect.py -> collect.py : image_count += 1
-    end loop
-    @enduml
-    ```
+    ![Collecttion Structure 1](http://www.plantuml.com/plantuml/png/fL0nJWGn3Ept5LT20G-WG2TTGOVuGMGbrcrqYRDol21-puPWoGHqMrmNptZ6apbM0POrfycNbD3Bu_9vU7W-cEb9Xxlx2Rp4Tn0q_2W4Jk3EaB5hJsr-sSPVQhiqCShAPC1_iiGQ2pa_exyW_pWhVEhe46-Gc3iZT-thZ1N5uH9h2TiNXjKb0P7cUUk3YM5uFTwHyIILMDNcjRsjIsUjIIfqZhA6I91SOsyst51MhwjzV5UcVRWPQjVyQIQ0WFlWA9eYmmLTGrkV2yXi0WtRUrOGWiieq8ZzmsrRynhL4IciENq1)
 
-    일단은 RequestNewEpisode 부분에서 crash가 일어나기 때문에 해당 부분을 Python API를 이용하여 개선
-    Python API에 해당하는 부분이 없는 것으로 보임
-    planner 및 데이터 저장부를 제외한 나머지 부분은 예제 코드를 참조하여 새로 작성하는 것이 나을 것으로 생각됨
+    * collect.py::collect() : 데이터 수집 프로세스(2/2)
+    ![Collecttion Structure 2](http://www.plantuml.com/plantuml/png/fLJDSjmW3BxxAJXwfrlFz9ffEdaJHZ5V7AOWF22QzktBsekNU1lt49z0wFkHm7fAGb6oTzqOdCCem_n7VVsXcjr3tVIdZaQnlqZGd7SkX5cD51tfYJm6ctJCp9Qd_gI8ZS9iKp3GdBtwhZpzjZvxVOtkTPq5Lzbr7K566n9gzRUyBa9oPEL1AKVu4ardbS0fn0LrLvZtn4Q_b6XuGrobOcQT17F_8Srv68PMVqVJE1a3ImpkN1SEiN2JuAZ5naOKxi19FQe9ec-1_dG4t8iCUJOaw6_uKnTcsIx11PwiP6EPdEPWqzxM9LRRiYNNt3YKmkSiMBVjZLJShWzL16nKyV49BoI8d_QXNzuveJYbmU0vJvqgtplrvasNm4ExZM23M5Ghr_q5sMG3w_4LuyzQWI29tivQptj0Qz-c5MDWZjv118slMgn7o5AuZqhP_wr8aCPESzpug8aTkTiDWWtCqhescl8u8gKbVc2vcGlFYEhBe_gsGE0I_e5zYrPgAmqS17M6zASLn-PYut-oInKxw5Qw8I6zATrJxH8A7HbJoRI7q7LIBKLKHn_Fk0Gs-lf2-zrBFVplhQS91PbPbiujMfTHt3sLLVRkBm0)
+
+    * 1차 분석 결과
+      * 일단은 RequestNewEpisode 부분에서 crash가 일어나기 때문에 해당 부분을 Python API를 이용하여 개선
+      * Python API에 해당하는 부분이 없는 것으로 보임
+      * planner 및 데이터 저장부를 제외한 나머지 부분은 예제 코드를 참조하여 새로 작성하는 것이 나을 것으로 생각됨
+
+    * 다음 작업
+      * RequestNewEpisode 부분 PythonAPI를 이용하여 재 작성
+      * 나머지 Part 분석 수행
     

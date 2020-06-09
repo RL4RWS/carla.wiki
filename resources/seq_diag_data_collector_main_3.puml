@@ -1,0 +1,47 @@
+@startuml
+collect.py -> collect.py : collect()
+activate collect.py
+loop carla_game.is_running() and episode_num < maximum_episode
+collect.py -> client.py : client.read_data()
+activate client.py
+return measurements, sensor_data
+collect.py -> command_follower.py : run_step(measurements, sensor_data,...)
+activate command_follower.py
+return control, controller_state
+collect.py -> collect.py : directions = get_directions()
+collect.py -> collect.py : controller_state.update(directions)
+opt episode_longitudinal_noise
+collect.py -> noiser.py : longitudial_noiser.compute_noise()
+activate noiser.py
+return control_noise
+end opt
+opt episode_longitudinal_noise
+collect.py -> noiser.py : lateral_noiser.compute_noise()
+activate noiser.py
+return control_noise_f
+end opt
+opt args.debug
+    collect.py -> carla_game.py: carla_game.render()
+end opt
+collect.py -> collision_checker.py : test_collision()
+activate collision_checker.py
+return is_collided
+collect.py -> collect.py : reach_timeout()
+collect.py -> carla_game.py: carla_game.is_reset()
+activate carla_game.py
+return is_reset
+alt episode_ended
+    alt episode_success
+    collect.py -> collect.py : episode_number += 1
+    else
+    collect.py -> writer.py : delete_episode()
+    end alt
+    collect.py -> collect.py : reset_episode()
+    activate data_writer.py
+    collect.py -> data_writer.py : add_episode_metadata()
+else
+end alt
+collect.py -> client.py : send_control(control_noise_f)
+collect.py -> collect.py : image_count += 1
+end loop
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+collect.py -> collect.py : collect()
+activate collect.py
+collect.py -> carla_game.py : CarlaGame()
+activate carla_game.py
+return carla_game
+collect.py -> collision_checker.py : CollisionChecker()
+activate collision_checker.py
+return collision_checker
+collect.py -> collect.py : reset_episode()
+collect.py -> planner.py : Planner()
+activate planner.py
+return planner
+collect.py -> noiser.py : Noiser()
+activate noiser.py
+return longitudinal_noiser
+collect.py -> noiser.py : Noiser()
+activate noiser.py
+return lateral_noiser
+collect.py -> collect.py : check_episode_has_noise()
+collect.py -> data_writer.py : make_dataset_path()
+activate data_writer.py
+collect.py -> data_writer.py : add_metadata()
+collect.py -> data_writer.py : add_episode_metadata()
+@enduml
