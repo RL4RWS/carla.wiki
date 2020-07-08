@@ -5,7 +5,9 @@
 ```sh
 # Install required modules Pygame and Numpy. 
  pip install --user pygame numpy
+```
 
+```sh
 # Option A) deb package installation of CARLA 0.9.9 (only Linux)
 sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 92635A407F7A020C
 sudo add-apt-repository "deb [arch=amd64 trusted=yes] http://dist.carla.org/carla-0.9.9/ all main"
@@ -13,6 +15,8 @@ sudo apt-get update
 sudo apt-get install carla-simulator
 cd /opt/carla-simulator/bin
 ./CarlaUE4.sh
+
+```sh
 # To install CARLA  0.9.8 instead
 sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 304F9BC29914A77D &&
 sudo add-apt-repository "deb [arch=amd64 trusted=yes] http://dist.carla.org/carla-0.9.8/ all main"
@@ -20,6 +24,9 @@ sudo apt-get update
 sudo apt-get install carla-simulator
 cd /opt/carla-simulator/bin
 ./CarlaUE4.sh
+```
+
+```sh
 # To install CARLA  0.9.7 instead
 sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys DB53A429E64554FC &&
 sudo add-apt-repository "deb [arch=amd64 trusted=yes] http://dist.carla.org/carla-0.9.7/ all main"
@@ -27,7 +34,8 @@ sudo apt-get update
 sudo apt-get install carla-simulator
 cd /opt/carla-simulator/bin
 ./CarlaUE4.sh
-
+```
+```sh
 # Option B) GitHub repository installation
 #   Go to: https://github.com/carla-simulator/carla/blob/master/Docs/download.md
 #   Download the desired package and additional assets. 
@@ -37,7 +45,9 @@ cd /opt/carla-simulator/bin
 ./CarlaUE.sh
 #   Run CARLA (Windows)
 > CarlaUE4.exe
+```
 
+```sh
 # Run a script to test CARLA
 cd PythonAPI/examples
 python3 spawn_npc.py
