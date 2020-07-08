@@ -1,6 +1,7 @@
 # Quick Start installation
 소스를 다운로드 받아 전체를 컴파일하는 방법은 아래 Build하기를 참조하기 바라며,  
 이미 컴파일된 바이너리 파일을 설치하는 방법이 Quick Start설치 방법이다.
+
 <br>
 <br>
 ### Install required modules Pygame and Numpy.
