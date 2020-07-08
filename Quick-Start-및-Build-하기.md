@@ -4,6 +4,7 @@
 
 <br>
 <br>
+
 ### Install required modules Pygame and Numpy.
 ```sh 
  pip install --user pygame numpy
@@ -11,6 +12,7 @@
 
 <br>
 <br>
+
 ### To installation of CARLA 0.9.9 (only Linux)
 ```sh
 sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 92635A407F7A020C
@@ -22,6 +24,7 @@ cd /opt/carla-simulator/bin
 
 <br>
 <br>
+
 ### To install CARLA  0.9.8 instead
 ```sh
 sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 304F9BC29914A77D &&
@@ -33,6 +36,7 @@ cd /opt/carla-simulator/bin
 ```
 <br>
 <br>
+
 ### To install CARLA  0.9.7 instead
 ```sh
 sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys DB53A429E64554FC &&
@@ -44,6 +48,7 @@ cd /opt/carla-simulator/bin
 ```
 <br>
 <br>
+
 ### Option B) GitHub repository installation
 ```sh
 #   Go to: https://github.com/carla-simulator/carla/blob/master/Docs/download.md
