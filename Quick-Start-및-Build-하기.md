@@ -2,12 +2,13 @@
 소스를 다운로드 받아 전체를 컴파일하는 방법은 아래 Build하기를 참조하기 바라며,  
 이미 컴파일된 바이너리 파일을 설치하는 방법이 Quick Start설치 방법이다.
 <br>
-
+<br>
 ### Install required modules Pygame and Numpy.
 ```sh 
  pip install --user pygame numpy
 ```
 
+<br>
 <br>
 ### To installation of CARLA 0.9.9 (only Linux)
 ```sh
@@ -18,7 +19,8 @@ sudo apt-get install carla-simulator
 cd /opt/carla-simulator/bin
 ./CarlaUE4.sh
 
-
+<br>
+<br>
 ### To install CARLA  0.9.8 instead
 ```sh
 sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 304F9BC29914A77D &&
