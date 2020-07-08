@@ -1,7 +1,7 @@
 # Quick Start installation
 소스를 다운로드 받아 전체를 컴파일하는 방법은 아래 Build하기를 참조하기 바라며,  
 이미 컴파일된 바이너리 파일을 설치하는 방법이 Quick Start설치 방법이다.  
-Pygame과 Numpy 라이브러리는 모든 ubuntu 버전에서 설치를 하고
+Pygame과 Numpy 라이브러리는 모든 ubuntu 버전에서 설치를 하고,  
 설치하고자 하는 carla버전에 맞는 명령을 실행하면 된다.
 
 <br>
