@@ -20,6 +20,7 @@ $ cd carla && ./CarlaUE4.sh -opengl
 
 # Command-line options
 Carla서버를 실행하고 별도의 파이썬 파일을 실행해서 서버의 실행 조건을 변경할 수 있다.
+PythonAPI/util폴더를 보면 config.py파일이 있다. 이 파일을 사용하여 아래와 같이 변경할 수 있다. 
 
 ```sh
 $ ./config.py --no-rendering       # 서버 화면을 출력하지 않는다.
