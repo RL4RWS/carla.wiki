@@ -1,4 +1,4 @@
-Carla 서버 실행시 
+# Carla 서버 실행시 
 ./carlaUE4.sh파일을 실행하게 되는게 함께 사용할 수 있는 옵션이 몇 가지 있다.
 
 ### 1. 그래픽 rendering
@@ -18,7 +18,14 @@ $ ./carlaUE4.sh --no-rendering
 $ cd carla && ./CarlaUE4.sh -opengl
 ```
 
+# Command-line options
+Carla서버를 실행하고 별도의 파이썬 파일을 실행해서 서버의 실행 조건을 변경할 수 있다.
 
+```sh
+$ ./config.py --no-rendering       # 서버 화면을 출력하지 않는다.
+$ ./config.py --map Town01         # Change map Town01
+$ ./config.py --weather ClearNoon  # Change weather
+```
 
 
  
