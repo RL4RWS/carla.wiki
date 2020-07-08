@@ -58,7 +58,7 @@ python3 spawn_npc.py
 버전 별로 빌드하는 방법이 다르기 때문에 아래 링크를 참조한다.  
 [CARLA 빌드하는 방법](https://carla.readthedocs.io/en/latest/build_windows/)
   
-  
+<br>  
 # TroubleShooting
 
 ## .exe 파일 실행시 "UNCOOKED content" 오류
@@ -69,5 +69,6 @@ python3 spawn_npc.py
 해결 방법: 파일 - Windows에 대한 콘텐츠 쿠킹을 수행하면 된다.
   
   
+<br>
 # Reference
 [Tip] UE4 BUILD ERROR ‘GlobalShaderCache-PC3D_SM5.bin is missing’ 문제 해결법 [[link]](https://somworks.tistory.com/3)
